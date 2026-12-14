@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Across the Miles — a note for you</title>
+<meta name="claude:search" content="A multi-room interactive love note for a new long-distance relationship. Includes a letter, a build-a-first-day planner, would-you-rather cards, a jar of reasons, a song lounge, dream-scene gallery and a postcard maker. Blush, crimson, orange and gold editorial scrapbook look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f5;--ink:#3b1220;--soft:#7a4a55;--blush:#f9dde0;--crim:#b3122f;--org:#ef8a4c;--gold:#c8963a;--card:#fff;--line:#ecc9ce;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0d16;--ink:#fdeee9;--soft:#e0b5bb;--blush:#46182a;--card:#3a1522;--line:#6b2c3d;--crim:#ff6b83;--gold:#e5b862}}
+:root[data-theme="dark"]{--bg:#2a0d16;--ink:#fdeee9;--soft:#e0b5bb;--blush:#46182a;--card:#3a1522;--line:#6b2c3d;--crim:#ff6b83;--gold:#e5b862}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+section{max-width:880px;margin:0 auto;padding:88px 22px;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+h2{font-size:clamp(30px,6vw,46px);margin-bottom:10px}
+.sub{color:var(--soft);max-width:520px;margin:0 0 32px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;font-size:13px;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}
+nav a:hover{background:var(--blush)}
+.hero{text-align:center;padding-top:72px;border:0}
+.hero h1{font-size:clamp(44px,11vw,88px);color:var(--crim);font-style:italic}
+.letter{max-width:560px;margin:34px auto 0;background:var(--card);border:1px solid var(--line);padding:34px 30px;text-align:left;box-shadow:8px 8px 0 var(--blush);transform:rotate(-.6deg)}
+.letter p{margin:0 0 14px;font-family:Fraunces,Georgia,serif;font-size:19px}
+.sig{color:var(--crim);font-style:italic}
+.miles{width:100%;max-width:640px;margin:36px auto 0;display:block}
+button,.btn{font:600 14px Inter,sans-serif;cursor:pointer;border:1.5px solid var(--crim);background:var(--crim);color:#fff;padding:11px 20px;border-radius:99px;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:transparent;color:var(--crim)}
+button:hover,.btn:hover{filter:brightness(1.08)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chip{background:var(--card);color:var(--ink);border:1.5px solid var(--line);padding:10px 16px}
+.chip.on{background:var(--org);border-color:var(--org);color:#fff}
+.board{background:var(--card);border:1.5px dashed var(--gold);padding:20px;min-height:120px}
+.board ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.board li{counter-increment:s;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);animation:pop .35s}
+.board li::before{content:counter(s);font:italic 24px Fraunces,serif;color:var(--crim);width:28px}
+.board li span{flex:1}
+.board li button{padding:4px 10px;font-size:12px}
+.empty{color:var(--soft);font-style:italic}
+.deck{perspective:1000px;max-width:460px}
+.card{background:var(--card);border:1.5px solid var(--line);min-height:240px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 8px 0 var(--blush)}
+.card h3{font-size:26px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts button{text-align:left;background:var(--bg);color:var(--ink);border-color:var(--line)}
+.opts button.pick{background:var(--crim);color:#fff;border-color:var(--crim)}
+.flip{animation:flip .5s}
+.reply{color:var(--crim);font-style:italic;min-height:26px;margin-top:12px}
+.jarwrap{display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
+@media(min-width:700px){.jarwrap{grid-template-columns:240px 1fr}}
+.jar{width:200px;height:240px;margin:auto;border:3px solid var(--gold);border-radius:30px 30px 54px 54px;position:relative;overflow:hidden;background:linear-gradient(var(--card),var(--blush))}
+.jar i{position:absolute;width:44px;height:28px;background:var(--org);border-radius:4px;opacity:.85}
+.jar.shake{animation:shake .6s}
+.note{background:#fff;color:#3b1220;border:1px solid var(--gold);padding:26px;font:italic 22px/1.35 Fraunces,serif;min-height:130px;animation:pop .45s}
+.count{font-size:13px;color:var(--soft);margin:12px 0}
+.tracks{display:grid;gap:14px}
+.track{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);padding:18px 20px}
+.track div{flex:1;min-width:180px}
+.track small{color:var(--soft);display:block}
+.vinyl{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 14%,#2a0d16 15% 60%,var(--crim) 61%);animation:spin 6s linear infinite}
+.status{font-size:13px;color:var(--soft);margin-top:18px;border-left:3px solid var(--gold);padding-left:12px}
+.moods{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.moods button{background:var(--blush);color:var(--ink);border-color:var(--blush)}
+.moods button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.gal{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.scene{background:var(--card);border:1px solid var(--line);padding:10px 10px 16px;transition:transform .3s}
+.scene:nth-child(odd){transform:rotate(-1deg)}.scene:nth-child(even){transform:rotate(1deg)}
+.scene:hover{transform:rotate(0) translateY(-4px)}
+.scene svg{width:100%;display:block}
+.scene p{margin:12px 6px 0;font:italic 18px Fraunces,serif}
+.pc{display:grid;gap:26px}
+@media(min-width:760px){.pc{grid-template-columns:1fr 1fr}}
+textarea,input{width:100%;font:16px Inter,sans-serif;padding:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;margin-bottom:12px}
+.post{background:#fffaf2;color:#3b1220;border:1px solid var(--gold);padding:22px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 8px 0 var(--blush);background-image:repeating-linear-gradient(135deg,transparent 0 12px,rgba(179,18,47,.06) 12px 14px)}
+.post .msg{font:italic 22px/1.4 Fraunces,serif;white-space:pre-wrap;word-break:break-word}
+footer{text-align:center;padding:60px 22px 90px;color:var(--soft);font-size:14px}
+html.js .rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}
+html.js .rv.in{opacity:1;transform:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+section,.marq{position:relative;z-index:1}nav{z-index:6}
+#fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#fl b{position:absolute;bottom:-40px;color:var(--crim);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}90%{opacity:.25}100%{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.hero h1 span{display:inline-block;animation:letter .9s both cubic-bezier(.2,.8,.2,1)}
+@keyframes letter{from{opacity:0;transform:translateY(40px) rotate(6deg)}to{opacity:1;transform:none}}
+.marq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);background:var(--blush);padding:14px 0}
+.marq div{display:inline-block;animation:mq 30s linear infinite;font:italic 22px Fraunces,Georgia,serif;color:var(--crim)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.btn{display:inline-flex;align-items:center;gap:8px;transition:transform .2s}.btn:hover,button:hover{transform:translateY(-2px)}
+.logoS{width:20px;height:20px;flex:none}
+.art{width:68px;height:68px;border-radius:8px;overflow:hidden;box-shadow:0 8px 18px rgba(179,18,47,.28);flex:none;animation:flt 6s ease-in-out infinite}.art svg{width:100%;height:100%;display:block}
+.jar i{animation:flt 5s ease-in-out infinite}.jar i:nth-child(odd){animation-delay:-2.2s}
+@keyframes flt{50%{translate:0 -8px}}
+.h{animation:sway 10s ease-in-out infinite}.h1{animation-duration:13s;animation-direction:reverse}.h2{animation-duration:16s}
+@keyframes sway{50%{transform:translateX(-16px)}}
+.pulse{animation:pls 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pls{50%{transform:scale(1.15);opacity:.8}}
+.bird{animation:fly 16s linear infinite}
+@keyframes fly{from{transform:translateX(-40px)}to{transform:translateX(440px)}}
+.shoot{animation:sh 6s ease-in infinite}
+@keyframes sh{0%{transform:translate(0,0);opacity:0}4%{opacity:1}18%{transform:translate(-130px,75px);opacity:0}100%{opacity:0}}
+.rain{animation:rn .9s linear infinite}
+@keyframes rn{from{transform:translateY(-20px)}to{transform:translateY(300px)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes flip{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tw{50%{opacity:.25}}
+@keyframes drift{50%{transform:translateX(14px)}}
+.tw{animation:tw 2.4s infinite}.dr{animation:drift 7s infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Rooms"><a href="#note">The note</a><a href="#day">First day</a><a href="#rather">Would you rather</a><a href="#jar">The jar</a><a href="#music">Soundtrack</a><a href="#gallery">Someday</a><a href="#card">Postcard</a></nav>
+
+<section id="note" class="hero">
+<div class="eyebrow">A note for you</div>
+<h1>Across the miles</h1>
+<svg class="miles" viewBox="0 0 600 150" role="img" aria-label="A heart travelling along a dotted path from one side to the other">
+<path id="p" d="M50 110 Q300 -40 550 110" fill="none" stroke="#c8963a" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+<circle cx="50" cy="110" r="9" fill="#ef8a4c"/><circle cx="550" cy="110" r="9" fill="#b3122f"/>
+<text x="300" y="70" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="22" fill="#b3122f">soon</text>
+<path d="M0-7C-3-13-12-9-10-2 -8 4 0 9 0 9S8 4 10-2C12-9 3-13 0-7Z" fill="#b3122f"><animateMotion dur="6s" repeatCount="indefinite" rotate="0"><mpath href="#p"/></animateMotion></path>
+</svg>
+<div class="letter">
+<p>Hi you.</p>
+<p>I love you. I’m still getting used to how much I miss someone I haven’t even stood next to yet.</p>
+<p>I can’t wait to finally meet you in person. Until then, I made you this little place to wander through.</p>
+<p class="sig">— yours, from the other side of the miles</p>
+</div>
+</section>
+
+<div class="marq" aria-hidden="true"><div>I like you ♥ I miss you ♥ see you soon ♥ I like you ♥ I miss you ♥ see you soon ♥ I like you ♥ I miss you ♥ see you soon ♥ I like you ♥ I miss you ♥ see you soon ♥ </div></div>
+<section id="day">
+<div class="eyebrow">Room one</div><h2>Our first day together</h2>
+<p class="sub">Tap the moments you’d want. They land on the board in order. Nudge them around until it feels right.</p>
+<div class="chips" id="chips"></div>
+<div class="board"><ol id="plan"></ol><div class="empty" id="pe">Your day is empty. Pick something above.</div></div>
+<p style="margin-top:16px"><button id="cp" class="ghost">Copy this plan</button> <span id="cpm" class="count"></span></p>
+</section>
+
+<section id="rather">
+<div class="eyebrow">Room two</div><h2>Would you rather</h2>
+<p class="sub">Light questions for the someday we get to answer them in person.</p>
+<div class="deck"><div class="card" id="wc"><h3 id="wq"></h3><div class="opts" id="wo"></div><div class="reply" id="wr"></div></div></div>
+<p><button id="wn" class="ghost">Next card</button> <span class="count" id="wk"></span></p>
+</section>
+
+<section id="jar">
+<div class="eyebrow">Room three</div><h2>A jar of little reasons I like you</h2>
+<p class="sub">Shake it. See what comes out.</p>
+<div class="jarwrap"><div class="jar" id="jr" aria-hidden="true"></div>
+<div><div class="note" id="nt" aria-live="polite">Tap the button to draw a reason.</div><div class="count" id="jc">0 of 12 drawn</div><button id="jd">Draw a reason</button></div></div>
+</section>
+
+<section id="music">
+<div class="eyebrow">Room four</div><h2>Cozy soundtrack</h2>
+<p class="sub">Pick a mood, then press play in Spotify.</p>
+<div class="moods" id="md"></div>
+<div class="tracks" id="tk"></div>
+<p class="status">Playback status: these open in Spotify, where they play with your login. This page can’t host an in-page player, so each song has an “Open in Spotify” button instead. The cover tiles are my own illustrations, not the official album art.</p>
+</section>
+
+<section id="gallery">
+<div class="eyebrow">Room five</div><h2>Someday, outside</h2>
+<p class="sub">Little illustrated scenes of the kind of days I keep daydreaming about.</p>
+<div class="gal" id="gal"></div>
+</section>
+
+<section id="card">
+<div class="eyebrow">Room six</div><h2>Postcard to future us</h2>
+<p class="sub">Write the first thing you want to say when we finally see each other.</p>
+<div class="pc"><div>
+<textarea id="pt" rows="5" maxlength="160" placeholder="The first thing I’ll say is…"></textarea>
+<input id="pn" maxlength="30" placeholder="Sign it (optional)">
+<button id="pcopy">Copy postcard text</button> <span class="count" id="pm"></span></div>
+<div class="post" aria-live="polite"><div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c8963a"><span>Postcard</span><span>♥ Soon</span></div><div class="msg" id="pv">The first thing I’ll say is…</div><div class="sig" id="ps">— </div></div></div>
+</section>
+
+<footer>Made with love, one small room at a time. ♥</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+// Room one: plan builder
+const moments=["Street food & coffee","Golden-hour walk","Stargazing","Cozy movie night","Chaotic arcade & snacks","Quiet sunset viewpoint","Sitting side by side","A long, slow dinner"];
+let plan=[];
+function drawPlan(){const o=$("plan");o.innerHTML="";plan.forEach((m,i)=>{const l=document.createElement("li");l.innerHTML="<span></span>";l.firstChild.textContent=m;[["↑",-1],["↓",1],["✕",0]].forEach(([t,d])=>{const b=document.createElement("button");b.className="ghost";b.textContent=t;b.setAttribute("aria-label",t==="✕"?"Remove":"Move "+(d<0?"up":"down"));b.onclick=()=>{if(!d)plan.splice(i,1);else if(plan[i+d]!==undefined)[plan[i],plan[i+d]]=[plan[i+d],plan[i]];sync()};l.appendChild(b)});o.appendChild(l)});$("pe").style.display=plan.length?"none":"block"}
+function sync(){drawPlan();document.querySelectorAll("#chips .chip").forEach(c=>c.classList.toggle("on",plan.includes(c.textContent)))}
+moments.forEach(m=>{const b=document.createElement("button");b.className="chip";b.textContent=m;b.onclick=()=>{const i=plan.indexOf(m);i<0?plan.push(m):plan.splice(i,1);sync()};$("chips").appendChild(b)});
+async function copy(t,el){try{await navigator.clipboard.writeText(t);el.textContent="Copied ♥"}catch(e){el.textContent="Select the text and copy it by hand."}setTimeout(()=>el.textContent="",3000)}
+$("cp").onclick=()=>plan.length?copy("Our first day together:\n"+plan.map((m,i)=>(i+1)+". "+m).join("\n"),$("cpm")):($("cpm").textContent="Pick a moment first.");
+sync();
+// Room two: would you rather
+const wyr=[["First hangout: chaotic arcade & snacks, or a quiet sunset viewpoint?","Arcade & snacks","Sunset viewpoint"],["Our first meal: street food on the move, or a long table dinner?","Street food","Long dinner"],["Our first trip: beach town, or mountain cabin?","Beach town","Mountain cabin"],["A free evening: stargazing, or a movie under one big blanket?","Stargazing","Blanket movie"],["Our first morning: sleep in, or catch the sunrise?","Sleep in","Sunrise"],["The first hello: a huge hug, or a long quiet look first?","Huge hug","Quiet look"]];
+const lines=["Noted. I’m saving that one for when we meet.","Good answer. I’m already picturing it.","Okay, that’s going on the list."];
+let wi=0,wn=0;
+function wyrShow(){const[q,a,b]=wyr[wi];$("wq").textContent=q;$("wr").textContent="";$("wk").textContent="Card "+(wi+1)+" of "+wyr.length;const o=$("wo");o.innerHTML="";[a,b].forEach(t=>{const x=document.createElement("button");x.textContent=t;x.onclick=()=>{o.querySelectorAll("button").forEach(y=>y.classList.remove("pick"));x.classList.add("pick");$("wr").textContent=lines[wn++%3]};o.appendChild(x)});const c=$("wc");c.classList.remove("flip");void c.offsetWidth;c.classList.add("flip")}
+$("wn").onclick=()=>{wi=(wi+1)%wyr.length;wyrShow()};wyrShow();
+// Room three: jar
+const why=["Your messages are the best part of my day.","I like how easy it is to talk to you.","I catch myself smiling at my phone.","I’m curious about everything about you.","I like who I am when I talk to you.","You feel worth every mile of waiting.","I want to hear your laugh in the same room.","Thinking about meeting you makes ordinary days brighter.","I can’t wait to see what you’re like in person.","I like you more every time we talk.","I want to know your favorite everything.","You feel like something worth being patient for."];
+let deck=[],drawn=0;
+for(let i=0;i<14;i++){const e=document.createElement("i");e.style.left=(8+Math.random()*130)+"px";e.style.bottom=(4+Math.random()*190)+"px";e.style.transform="rotate("+(Math.random()*70-35)+"deg)";e.style.opacity=.55+Math.random()*.4;$("jr").appendChild(e)}
+$("jd").onclick=()=>{if(!deck.length){deck=why.slice().sort(()=>Math.random()-.5);drawn=0}const j=$("jr");j.classList.remove("shake");void j.offsetWidth;j.classList.add("shake");setTimeout(()=>{const n=$("nt");n.style.animation="none";void n.offsetWidth;n.style.animation="";n.textContent=deck.pop();$("jc").textContent=++drawn+" of 12 drawn"+(deck.length?"":" — that’s all of them. Tap to shuffle again.")},450)};
+// Room four: music
+const songs=[["Wanna Be Yours","Slow morning"],["Can’t Help Falling in Love","Late-night call"],["Shape of You","Windows down"],["Harleys In Hawaii","Golden hour"]];
+const moodsL=["All","Slow morning","Late-night call","Windows down","Golden hour"];let mood="All";
+function songsDraw(){const t=$("tk");t.innerHTML="";songs.filter(s=>mood==="All"||s[1]===mood).forEach(s=>{const d=document.createElement("div");d.className="track";d.innerHTML='<div class="art"></div><div><b></b><small></small></div>';d.querySelector(".art").innerHTML=cover(songs.indexOf(s));d.querySelector("b").textContent=s[0];d.querySelector("small").textContent="Mood: "+s[1];const a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener";a.innerHTML=SP+" Open in Spotify";a.href="https://open.spotify.com/search/"+encodeURIComponent(s[0].replace("’","'"));d.appendChild(a);t.appendChild(d)});md()}
+function md(){const m=$("md");m.innerHTML="";moodsL.forEach(x=>{const b=document.createElement("button");b.textContent=x;b.className=x===mood?"on":"";b.onclick=()=>{mood=x;songsDraw()};m.appendChild(b)})}
+songsDraw();
+// Room six: postcard
+function pcUpd(){$("pv").textContent=$("pt").value.trim()||"The first thing I’ll say is…";$("ps").textContent="— "+$("pn").value;try{localStorage.setItem("pc",JSON.stringify([$("pt").value,$("pn").value]))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem("pc")||"null");if(s){$("pt").value=s[0];$("pn").value=s[1]}}catch(e){}
+$("pt").oninput=$("pn").oninput=pcUpd;pcUpd();
+$("pcopy").onclick=()=>copy(($("pt").value.trim()||"")+($("pn").value?"\n— "+$("pn").value:""),$("pm"));
+
+const SP='<svg class="logoS" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"/><g fill="none" stroke="#121212" stroke-linecap="round"><path d="M5.5 9.2c4.2-1.2 9-.8 13 1.4" stroke-width="2"/><path d="M6.4 12.6c3.5-1 7.4-.6 10.4 1.2" stroke-width="1.7"/><path d="M7.2 15.7c2.8-.8 5.7-.5 8.1.9" stroke-width="1.4"/></g></svg>';
+const gr=[["#ef8a4c","#b3122f"],["#f9dde0","#c8963a"],["#b3122f","#3b1220"],["#f6c453","#ef6a4a"]];
+const mo=["<circle cx='50' cy='52' r='22' fill='#fff4d6'/><path d='M0 78Q50 60 100 78V100H0Z' fill='#3b1220' opacity='.5'/>","<path d='M50 76C18 55 27 28 42 31 48 32 50 40 50 40S52 32 58 31C73 28 82 55 50 76Z' fill='#b3122f'/>","<circle cx='50' cy='50' r='32' fill='none' stroke='#fff4d6' stroke-width='1.5'/><circle cx='50' cy='50' r='19' fill='none' stroke='#fff4d6' stroke-width='1.5'/><circle cx='50' cy='50' r='6' fill='#fff4d6'/>","<circle cx='70' cy='30' r='12' fill='#fff4d6'/><path d='M0 60Q25 45 50 60T100 60V100H0Z' fill='#fff4d6' opacity='.7'/><path d='M0 76Q25 62 50 76T100 76V100H0Z' fill='#b3122f' opacity='.7'/>"];
+function cover(i){const[a,b]=gr[i];return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="c${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#c${i})"/>${mo[i]}</svg>`}
+// Room five: rich vector scenes (crisp at any resolution)
+function scene(i,o){return `<svg viewBox="0 0 400 300" role="img" aria-label="${o.t}"><defs><linearGradient id="s${i}" x1="0" y1="0" x2="0" y2="1">${o.sky.map((c,k)=>`<stop offset="${k/(o.sky.length-1)}" stop-color="${c}"/>`).join("")}</linearGradient><radialGradient id="g${i}"><stop offset="0" stop-color="${o.glow}" stop-opacity=".95"/><stop offset="1" stop-color="${o.glow}" stop-opacity="0"/></radialGradient><filter id="n${i}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .22 0"/></filter></defs><rect width="400" height="300" fill="url(#s${i})"/>${o.stars||""}<circle class="pulse" cx="${o.x}" cy="${o.y}" r="${o.r*3.2}" fill="url(#g${i})"/><circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="${o.sun}"/>${o.ex||""}${o.hills.map((c,k)=>`<path class="h h${k}" d="M-30 ${205+k*28} Q80 ${150+k*26} 180 ${198+k*24} T430 ${188+k*28} V320 H-30Z" fill="${c}"/>`).join("")}${o.fg||""}<rect width="400" height="300" filter="url(#n${i})"/></svg>`}
+const bird=y=>`<g transform="translate(0 ${y})"><path class="bird" d="M0 0q6-8 12 0q6-8 12 0" fill="none" stroke="#7d0c20" stroke-width="2" stroke-linecap="round" style="animation-delay:-${y/9}s"/></g>`;
+const stars=Array.from({length:30},(_,k)=>`<circle class="tw" cx="${(k*67)%390+5}" cy="${(k*41)%150+8}" r="${k%3?1.2:2}" fill="#fff4d6" style="animation-delay:${k%5*.4}s"/>`).join("")+'<g transform="translate(340 40)"><path class="shoot" d="M0 0L-26 15" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>';
+const rain=Array.from({length:22},(_,k)=>`<line class="rain" x1="${(k*19)%400}" y1="0" x2="${(k*19)%400-3}" y2="14" stroke="#fff" stroke-opacity=".6" style="animation-delay:-${k*.13}s;animation-duration:${.7+k%4*.15}s"/>`).join("")+'<g fill="none" stroke="#c8963a" stroke-width="8"><rect x="8" y="8" width="384" height="284"/><path d="M200 8V292M8 150H392" stroke-width="5"/></g>';
+const sc=[
+{t:"A golden-hour walk",sky:["#fbd3d8","#f7a76b","#ef6a4a"],x:270,y:150,r:34,sun:"#ffe08a",glow:"#ffd37a",hills:["#c2334d","#8f1d3a","#5e1028"],ex:bird(60)+bird(95)},
+{t:"Salt air and slow steps",sky:["#fde7df","#f8c4a8","#f3a077"],x:90,y:100,r:26,sun:"#fff1c2",glow:"#fff1c2",hills:["#f0975a","#cf4a55","#9c2142"],ex:bird(50)},
+{t:"Lying back to look at stars",sky:["#1d0a1a","#4a1530","#8f2a3f"],x:300,y:80,r:20,sun:"#fff4d6",glow:"#ffd9a0",hills:["#3a0f22","#240814","#14040c"],stars},
+{t:"Coffee by a rainy window",sky:["#ffe9d6","#f9c7a1","#e98b5a"],x:200,y:130,r:30,sun:"#ffd08a",glow:"#ffb35c",hills:["#a42a3f","#6e1730","#40091d"],fg:rain}];
+$("gal").innerHTML=sc.map((o,i)=>`<div class="scene">${scene(i,o)}<p>${o.t}</p></div>`).join("");
+// motion: letters, floating hearts, scroll reveals
+const hh=document.querySelector(".hero h1");hh.setAttribute("aria-label",hh.textContent);hh.innerHTML=[...hh.textContent].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${i*70}ms">${c===" "?"&nbsp;":c}</span>`).join("");
+const fl=document.createElement("div");fl.id="fl";fl.setAttribute("aria-hidden","true");for(let i=0;i<18;i++){const b=document.createElement("b");b.textContent="♥";b.style.cssText=`left:${(i*37)%100}%;font-size:${14+i%5*7}px;animation-duration:${14+i%6*3}s;animation-delay:-${i*2.3}s`;fl.appendChild(b)}document.body.prepend(fl);
+if("IntersectionObserver" in window){document.documentElement.classList.add("js");const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll("section > *").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%4)*90+"ms";io.observe(el)})}
+</script>
+</body>
+</html>
